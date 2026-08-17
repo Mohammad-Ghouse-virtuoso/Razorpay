@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Razorpay Pay</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: #f2f2f2;
+    }
+    button {
+      background-color: #111827;
+      color: white;
+      padding: 15px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    }
+    h1 {
+      margin-bottom: 30px;
+      color: #111;
+    }
+  </style>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+  <h1>Pay ₹500 to Samrat</h1>
+  <button id="payBtn">Pay Now</button>
+
+  <script>
+    document.getElementById('payBtn').onclick = function () {
+      var options = {
+        "key": "rzp_test_qR1wVYCjt5ZeLY", // Replace with actual test key ID
+        "amount": 50000, // paise = ₹500
+        "currency": "INR",
+        "name": "Samrat Enterprises",
+        "description": "Test Transaction",
+        "order_id": "order_QwarUJkwW5lkK0", // paste from Postman
+        "handler": function (response){
+            alert("Payment Successful!\nPayment ID: " + response.razorpay_payment_id);
+        },
+        "prefill": {
+            "name": "Samrat",
+            "email": "samrat@example.com",
+            "contact": "9032958361"
+        },
+        "theme": {
+            "color": "#111827"
+        }
+      };
+      var rzp = new Razorpay(options);
+      rzp.open();
+    }
+  </script>
+</body>
+</html>
